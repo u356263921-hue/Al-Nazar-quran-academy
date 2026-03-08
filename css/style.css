@@ -318,6 +318,67 @@ section {
     transition: transform 0.3s ease;
 }
 
+/* Top Bar Responsive Styles */
+@media (max-width: 992px) {
+    .top-bar-pill {
+        gap: 1rem;
+        padding: 0.4rem 1.2rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar-pill-wrapper {
+        width: 100%;
+        top: 0;
+    }
+    .top-bar-pill {
+        flex-wrap: nowrap; /* Force single line */
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.5rem;
+        border-radius: 0; /* Full width bar looks better on mobile for single line */
+        font-size: 0.65rem;
+        white-space: nowrap;
+    }
+    .offer-badge {
+        padding: 0.1rem 0.4rem;
+        font-size: 0.6rem;
+    }
+    .time-left {
+        font-size: 0.65rem;
+    }
+    /* Hide the prefix text to save space on very small screens */
+    .time-left::before {
+        content: "";
+    }
+    .offer-text {
+        width: auto;
+        white-space: nowrap;
+        margin: 0 !important;
+    }
+    .offer-link {
+        margin-left: 0 !important;
+        font-size: 0.65rem;
+        padding: 2px 5px;
+        background: var(--clr-primary-dark);
+        color: var(--clr-secondary);
+        border-radius: 4px;
+        text-decoration: none;
+    }
+}
+
+/* Extra small screens fix */
+@media (max-width: 480px) {
+    .timer-prefix {
+        display: none;
+    }
+    .top-bar-pill {
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+    }
+}
+
 .offer-link:hover {
     transform: translateX(3px);
 }
@@ -1530,18 +1591,23 @@ section {
 
 @media (max-width: 992px) {
     .nav-links-pill {
-        display: none; /* Hide nav links on smaller desktops/tablets */
+        background: transparent;
+        border: none;
+        backdrop-filter: none;
+        padding: 0;
     }
 }
 
 @media (max-width: 768px) {
     .nav-logo-pill,
-    .nav-action-pill {
+    .nav-action-pill,
+    .nav-links-pill {
         background: transparent;
         border: none;
         backdrop-filter: none;
         padding: 0;
         box-shadow: none;
+        height: auto; /* Allow natural height on mobile */
     }
 
     .nav-links {

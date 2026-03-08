@@ -107,4 +107,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 6. Countdown Timer Logic
+    const countdownTimer = document.getElementById('countdown-timer');
+    if (countdownTimer) {
+        // Set target date (2 days from now for demo, or a fixed date)
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 2);
+        targetDate.setHours(targetDate.getHours() + 15);
+        
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            if (distance < 0) {
+                countdownTimer.innerHTML = "EXPIRED";
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            countdownTimer.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer(); // Initial call
+    }
 });
